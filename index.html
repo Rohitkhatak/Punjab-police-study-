@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Punjab Police Exam Prep 2027 — Mock Tests, Syllabus, Videos & Q&A</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <a class="brand" href="#top" onclick="showSection('home')">
+        <span class="brand-badge">PB POLICE</span>
+        <span>Exam Prep 2027</span>
+      </a>
+      <nav class="nav-links">
+        <button class="nav-btn active" data-sec="home" onclick="showSection('home')">Home</button>
+        <button class="nav-btn" data-sec="mock" onclick="showSection('mock')">Mock Tests</button>
+        <button class="nav-btn" data-sec="syllabus" onclick="showSection('syllabus')">Syllabus</button>
+        <button class="nav-btn" data-sec="materials" onclick="showSection('materials')">Study Material</button>
+        <button class="nav-btn" data-sec="videos" onclick="showSection('videos')">YouTube Classes</button>
+        <button class="nav-btn" data-sec="qa" onclick="showSection('qa')">Q&amp;A Forum</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container" id="top">
+    <section id="sec-home" class="page-section">
+      <div class="hero">
+        <div class="hero-card">
+          <span class="pill">Constable &amp; Sub-Inspector Prep</span>
+          <h1>Punjab Police Exam Ki Complete Taiyari — Ek Jagah</h1>
+          <p>
+            Timed Mock Tests, interactive Syllabus Checklist, downloadable Study Notes,
+            YouTube Video Classes, aur Doubt Q&amp;A Forum — sab kuch browser mein saved.
+          </p>
+          <div class="row">
+            <button class="btn btn-primary" onclick="showSection('mock')">Start Mock Test</button>
+            <button class="btn" onclick="showSection('syllabus')">Track Syllabus</button>
+            <button class="btn" onclick="showSection('videos')">Watch Classes</button>
+          </div>
+        </div>
+        <div class="hero-card stats-grid">
+          <div class="stat">
+            <strong id="stat-best-score">0%</strong>
+            <span class="muted">Best Mock Score</span>
+          </div>
+          <div class="stat">
+            <strong id="stat-syllabus-pct">0%</strong>
+            <span class="muted">Syllabus Completed</span>
+          </div>
+          <div class="stat">
+            <strong>3 Sets</strong>
+            <span class="muted">Mock Test Packs</span>
+          </div>
+          <div class="stat">
+            <strong id="stat-qa-count">0</strong>
+            <span class="muted">Q&amp;A Discussions</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="sec-mock" class="page-section" style="display:none;">
+      <div class="section-head">
+        <div>
+          <h2>Mock Test Simulator</h2>
+          <p class="muted">Set chunein, timer ke saath solve karein, aur explanations ke saath result dekhein.</p>
+        </div>
+        <div class="row" id="mock-set-buttons"></div>
+      </div>
+
+      <div id="mock-runner" class="test-layout" style="display:none;">
+        <div class="panel">
+          <div class="section-head">
+            <strong id="q-counter">Question 1</strong>
+            <span class="pill" id="timer-display">10:00</span>
+          </div>
+          <h3 id="q-text"></h3>
+          <div class="options" id="q-options"></div>
+          <div class="row">
+            <button class="btn btn-sm" onclick="prevQuestion()">Previous</button>
+            <button class="btn btn-sm" onclick="nextQuestion()">Next</button>
+            <button class="btn btn-sm btn-success" onclick="submitMock()">Submit Test</button>
+          </div>
+        </div>
+        <div class="panel">
+          <strong>Question Palette</strong>
+          <div class="palette" id="q-palette"></div>
+          <p class="muted">Green = Answered, Amber ring = Current</p>
+        </div>
+      </div>
+
+      <div id="mock-result" class="panel" style="display:none;"></div>
+    </section>
+
+    <section id="sec-syllabus" class="page-section" style="display:none;">
+      <div class="section-head">
+        <div>
+          <h2>Syllabus Checklist</h2>
+          <p class="muted">Topics tick karein — progress automatically save hoga.</p>
+        </div>
+      </div>
+      <div class="tabs" id="syllabus-tabs"></div>
+      <div class="progress-bar"><div class="progress-fill" id="syllabus-bar"></div></div>
+      <p class="muted" id="syllabus-summary"></p>
+      <div class="topic-list" id="syllabus-list"></div>
+    </section>
+
+    <section id="sec-materials" class="page-section" style="display:none;">
+      <div class="section-head">
+        <div>
+          <h2>Study Material &amp; Notes</h2>
+          <p class="muted">Reader mein padhein ya .txt file download karein.</p>
+        </div>
+      </div>
+      <div class="grid-3" id="materials-grid"></div>
+    </section>
+
+    <section id="sec-videos" class="page-section" style="display:none;">
+      <div class="section-head">
+        <div>
+          <h2>YouTube Video Classes</h2>
+          <p class="muted">In-app player ya direct YouTube search/watch links.</p>
+        </div>
+      </div>
+      <div class="grid-3" id="videos-grid"></div>
+    </section>
+
+    <section id="sec-qa" class="page-section" style="display:none;">
+      <div class="section-head">
+        <div>
+          <h2>Q&amp;A Doubt Forum</h2>
+          <p class="muted">Sawal puchein, upvote karein, aur replies dein.</p>
+        </div>
+      </div>
+      <div class="panel" style="margin-bottom:18px;">
+        <div class="row" style="margin-bottom:10px;">
+          <input id="qa-author" placeholder="Aapka naam (optional)" style="max-width:240px;" />
+          <select id="qa-subject" style="max-width:220px;">
+            <option>Punjab GK</option>
+            <option>Maths &amp; Reasoning</option>
+            <option>Polity &amp; Law</option>
+            <option>PST / PMT</option>
+          </select>
+        </div>
+        <textarea id="qa-question" rows="2" placeholder="Apna doubt ya question yahan likhein..."></textarea>
+        <div class="row" style="margin-top:10px;">
+          <button class="btn btn-primary btn-sm" onclick="addQuestion()">Post Question</button>
+          <input id="qa-search" placeholder="Search doubts..." oninput="renderQA()" style="max-width:260px;" />
+        </div>
+      </div>
+      <div id="qa-list"></div>
+    </section>
+  </main>
+
+  <div class="modal-backdrop" id="modal" onclick="if(event.target===this)closeModal()">
+    <div class="modal">
+      <div class="section-head">
+        <h3 id="modal-title"></h3>
+        <button class="btn btn-sm" onclick="closeModal()">Close</button>
+      </div>
+      <div id="modal-body"></div>
+    </div>
+  </div>
+
+  <footer>
+    <div class="container">
+      Punjab Police Exam Prep Portal • Built as a standalone client-side web app (data stored locally in your browser).
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
